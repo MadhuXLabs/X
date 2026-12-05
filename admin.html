@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - X F4F</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ Admin Verification Panel</h1>
+      <a href="index.html" class="nav-link">← Public Page</a>
+    </header>
+
+    <!-- Admin Login Box -->
+    <div id="loginSection" class="card">
+      <h2>Admin Login</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Admin Email</label>
+          <input type="email" id="adminEmail" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="adminPass" required />
+        </div>
+        <button type="submit">Login</button>
+        <p id="loginMsg" class="msg error"></p>
+      </form>
+    </div>
+
+    <!-- Dashboard Box (Hidden until logged in) -->
+    <div id="dashboardSection" class="hidden">
+      <div class="stats-bar">
+        <div>
+          <strong>Today's Quota:</strong>
+          <span id="quotaText" style="color:#1d9bf0; font-weight:700;">0 / 100</span>
+        </div>
+        <div class="actions">
+          <button id="copyPostBtn" class="btn-outline">📋 Copy Today's X Post</button>
+          <button id="logoutBtn" class="btn-reject">Logout</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⏳ Pending Profiles Queue (<span id="pendingCount">0</span>)</h2>
+        <div id="pendingList">Loading queue...</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, getDoc, getDocs, query, where, updateDoc, runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // SAME FIREBASE CONFIG AS index.html
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const DAILY_LIMIT = 100;
+    const getTodayDate = () => new Date().toISOString().split("T")[0];
+
+    // Auth State Listener
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("dashboardSection").classList.remove("hidden");
+        loadDashboardData();
+      } else {
+        document.getElementById("loginSection").classList.remove("hidden");
+        document.getElementById("dashboardSection").classList.add("hidden");
+      }
+    });
+
+    // Login
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value;
+      const pass = document.getElementById("adminPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        document.getElementById("loginMsg").textContent = "Invalid email or password!";
+      }
+    });
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    // Load Quota + Pending List
+    async function loadDashboardData() {
+      const today = getTodayDate();
+
+      // 1. Check Today's Count
+      const statSnap = await getDoc(doc(db, "daily_stats", today));
+      const count = statSnap.exists() ? statSnap.data().approvedCount : 0;
+      document.getElementById("quotaText").textContent = `${count} / ${DAILY_LIMIT}`;
+
+      // 2. Load Pending Profiles
+      const q = query(collection(db, "profiles"), where("status", "==", "pending"));
+      const snap = await getDocs(q);
+      const pending = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+      document.getElementById("pendingCount").textContent = pending.length;
+      const listEl = document.getElementById("pendingList");
+
+      if (pending.length === 0) {
+        listEl.innerHTML = `<p style="color:#71767b;">All caught up! No pending profiles.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = pending.map(p => `
+        <div class="profile-item" id="row-${p.id}">
+          <div>
+            <a href="${p.profileUrl}" target="_blank" style="color:#1d9bf0; font-weight:700; text-decoration:none;">
+              @${p.username} ↗
+            </a>
+            <span class="badge">${p.niche}</span>
+            <div class="bio-text">${p.bio}</div>
+          </div>
+          <div class="actions">
+            <button class="btn-approve" onclick="approveProfile('${p.id}')">Approve</button>
+            <button class="btn-reject" onclick="rejectProfile('${p.id}')">Reject</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Approve with Atomic Daily 100 Transaction
+    window.approveProfile = async (profileId) => {
+      const today = getTodayDate();
+      const statRef = doc(db, "daily_stats", today);
+      const profileRef = doc(db, "profiles", profileId);
+
+      try {
+        await runTransaction(db, async (transaction) => {
+          const statDoc = await transaction.get(statRef);
+          const currentCount = statDoc.exists() ? statDoc.data().approvedCount : 0;
+
+          if (currentCount >= DAILY_LIMIT) {
+            throw new Error("LIMIT_REACHED");
+          }
+
+          transaction.set(statRef, {
+            date: today,
+            approvedCount: currentCount + 1,
+            limit: DAILY_LIMIT
+          }, { merge: true });
+
+          transaction.update(profileRef, {
+            status: "approved",
+            approvedDate: today
+          });
+        });
+
+        loadDashboardData();
+      } catch (err) {
+        if (err.message === "LIMIT_REACHED") {
+          alert("⚠️ Daily 100 profiles limit reached! Try again tomorrow.");
+        } else {
+          console.error(err);
+          alert("Error approving profile.");
+        }
+      }
+    };
+
+    // Reject Profile
+    window.rejectProfile = async (profileId) => {
+      if (!confirm("Reject this profile?")) return;
+      await updateDoc(doc(db, "profiles", profileId), { status: "rejected" });
+      loadDashboardData();
+    };
+
+    // Copy Today's Approved Handles for X Post
+    document.getElementById("copyPostBtn").addEventListener("click", async () => {
+      const today = getTodayDate();
+      const q = query(
+        collection(db, "profiles"),
+        where("status", "==", "approved"),
+        where("approvedDate", "==", today)
+      );
+      const snap = await getDocs(q);
+      const handles = snap.docs.map(d => `@${d.data().username}`);
+
+      if (handles.length === 0) {
+        alert("No approved profiles today yet!");
+        return;
+      }
+
+      const postText = `🚀 Today's Verified F4F Creators (${handles.length}/100):\n\n` +
+        handles.join(" ") +
+        `\n\nFollow everyone & reply "DONE" to grow together! 🤝\nFull list: ${window.location.origin}`;
+
+      await navigator.clipboard.writeText(postText);
+      alert(`✅ Copied ${handles.length} handles to clipboard! Ready to paste on X.`);
+    });
+  </script>
+</body>
+</html>
