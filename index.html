@@ -1,537 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>XPromo — Admin Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X F4F Daily 100 Promotion</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>𝕏 Daily 100 F4F Hub</h1>
+      <a href="admin.html" class="nav-link">Admin Login →</a>
+    </header>
 
-<div class="app">
+    <!-- Submit Profile Form -->
+    <div class="card">
+      <h2>Submit Your X Profile for Promotion</h2>
+      <form id="submitForm">
+        <div class="form-group">
+          <label>X Username (without @ or full URL)</label>
+          <input type="text" id="usernameInput" placeholder="e.g. tech_ravi" required />
+        </div>
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-logo">X</div>
-      <div class="brand-text">
-        <h1>XPromo</h1>
-        <p>Admin Console</p>
-      </div>
+        <div class="form-group">
+          <label>Niche / Category</label>
+          <select id="nicheInput">
+            <option value="Tech & AI">Tech & AI</option>
+            <option value="Creators & Memes">Creators & Memes</option>
+            <option value="Business & Startups">Business & Startups</option>
+            <option value="Crypto & Finance">Crypto & Finance</option>
+            <option value="General F4F">General F4F</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Short Intro / Bio (Max 100 chars)</label>
+          <input type="text" id="bioInput" maxlength="100" placeholder="Building cool stuff. Active F4F!" required />
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="agreeCheck" required />
+          <label for="agreeCheck" style="margin:0; color:#e7e9ea;">
+            I agree to follow back other verified accounts listed below.
+          </label>
+        </div>
+
+        <button type="submit" id="submitBtn">Submit for Verification</button>
+        <p id="formMsg" class="msg"></p>
+      </form>
     </div>
 
-    <span class="nav-label">Main</span>
-
-    <a class="nav-item active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-      Dashboard
-    </a>
-    <a class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      Handles
-      <span class="badge">248</span>
-    </a>
-    <a class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      F4F Queue
-      <span class="badge green">Live</span>
-    </a>
-    <a class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      Verifications
-      <span class="badge">12</span>
-    </a>
-    <a class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      Abuse Reports
-      <span class="badge">7</span>
-    </a>
-
-    <span class="nav-label">Control</span>
-
-    <a class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      Leaderboard
-    </a>
-    <a class="nav-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      Settings
-    </a>
-
-    <div class="sidebar-footer">
-      <div class="avatar">RA</div>
-      <div>
-        <div class="who">Ravi Admin</div>
-        <div class="role">Super Admin</div>
+    <!-- Public Approved Feed -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2>🔥 Today's Verified Profiles (<span id="todayCount">0</span>/100)</h2>
+        <select id="filterNiche" style="width:auto; padding:6px 10px; font-size:0.85rem;">
+          <option value="ALL">All Niches</option>
+          <option value="Tech & AI">Tech & AI</option>
+          <option value="Creators & Memes">Creators & Memes</option>
+          <option value="Business & Startups">Business & Startups</option>
+          <option value="Crypto & Finance">Crypto & Finance</option>
+          <option value="General F4F">General F4F</option>
+        </select>
       </div>
+      <div id="feedList">Loading profiles...</div>
     </div>
-  </aside>
+  </div>
 
-  <div class="backdrop" id="backdrop"></div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-  <!-- ============ MAIN ============ -->
-  <main class="main">
+    // REPLACE WITH YOUR FIREBASE CONFIG
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-    <!-- Topbar -->
-    <div class="topbar">
-      <button class="menu-toggle" id="menuToggle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-      <div class="page-title">
-        <h2>Dashboard</h2>
-        <p>Daily 100 AC promotion · F4F queue · Abuse control</p>
-      </div>
+    const getTodayDate = () => new Date().toISOString().split("T")[0];
 
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" placeholder="Search handle, user ID, promo page..." />
-      </div>
+    // Clean X username from input
+    function cleanUsername(raw) {
+      return raw.trim()
+        .replace(/^https?:\/\/(www\.)?(twitter\.com|x\.com)\//i, "")
+        .replace(/^@/, "")
+        .split("/")[0]
+        .split("?")[0]
+        .toLowerCase();
+    }
 
-      <button class="icon-btn" title="Notifications">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span class="dot"></span>
-      </button>
-    </div>
+    // Submit Handler
+    const form = document.getElementById("submitForm");
+    const msgEl = document.getElementById("formMsg");
 
-    <!-- Stat cards -->
-    <section class="stats">
-      <div class="stat">
-        <div class="stat-top">
-          <div class="stat-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-          </div>
-          <span class="trend up">▲ 12.4%</span>
-        </div>
-        <div class="stat-num">248</div>
-        <div class="stat-label">Total Handles</div>
-      </div>
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      msgEl.className = "msg";
+      msgEl.textContent = "Submitting...";
 
-      <div class="stat">
-        <div class="stat-top">
-          <div class="stat-ico cyan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <span class="trend up">▲ 6.1%</span>
-        </div>
-        <div class="stat-num">8,420</div>
-        <div class="stat-label">AC Impressions Today</div>
-      </div>
+      const username = cleanUsername(document.getElementById("usernameInput").value);
+      const niche = document.getElementById("nicheInput").value;
+      const bio = document.getElementById("bioInput").value.trim();
 
-      <div class="stat">
-        <div class="stat-top">
-          <div class="stat-ico pink">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <span class="trend">Queue</span>
-        </div>
-        <div class="stat-num">67</div>
-        <div class="stat-label">F4F Queue Length</div>
-      </div>
+      if (!/^[a-z0-9_]{1,15}$/.test(username)) {
+        msgEl.className = "msg error";
+        msgEl.textContent = "Invalid X username format!";
+        btn.disabled = false;
+        return;
+      }
 
-      <div class="stat">
-        <div class="stat-top">
-          <div class="stat-ico green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <span class="trend down">▼ 2.3%</span>
-        </div>
-        <div class="stat-num">12</div>
-        <div class="stat-label">Pending Verifications</div>
-      </div>
-    </section>
+      try {
+        await addDoc(collection(db, "profiles"), {
+          username,
+          profileUrl: `https://x.com/${username}`,
+          niche,
+          bio,
+          status: "pending",
+          approvedDate: null,
+          createdAt: serverTimestamp()
+        });
 
-    <!-- Main grid -->
-    <div class="grid">
+        form.reset();
+        msgEl.textContent = "✅ Submitted! Admin verify chesaka list lo kanipistundi.";
+      } catch (err) {
+        console.error(err);
+        msgEl.className = "msg error";
+        msgEl.textContent = "❌ Error submitting profile. Try again.";
+      }
+      btn.disabled = false;
+    });
 
-      <!-- LEFT COLUMN -->
-      <div class="col">
+    // Load Today's Approved Profiles
+    let allApproved = [];
+    const followedSet = new Set(JSON.parse(localStorage.getItem("followed_users") || "[]"));
 
-        <!-- Chart card -->
-        <div class="card">
-          <div class="card-head">
+    async function loadApprovedProfiles() {
+      const today = getTodayDate();
+      const q = query(
+        collection(db, "profiles"),
+        where("status", "==", "approved"),
+        where("approvedDate", "==", today)
+      );
+
+      const snapshot = await getDocs(q);
+      allApproved = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      document.getElementById("todayCount").textContent = allApproved.length;
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const selectedNiche = document.getElementById("filterNiche").value;
+      const listEl = document.getElementById("feedList");
+
+      const filtered = selectedNiche === "ALL"
+        ? allApproved
+        : allApproved.filter(p => p.niche === selectedNiche);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p style="color:#71767b;">No verified profiles yet for today. Check back soon!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const isFollowed = followedSet.has(p.username);
+        return `
+          <div class="profile-item">
             <div>
-              <h3>Daily AC Impressions</h3>
-              <div class="sub">Last 7 days · per-day free promotion usage</div>
+              <strong>@${p.username}</strong>
+              <span class="badge">${p.niche}</span>
+              <div class="bio-text">${p.bio}</div>
             </div>
-            <div class="spacer"></div>
-            <span class="chip ghost">7D</span>
-            <span class="chip">30D</span>
-          </div>
-          <div class="chart-wrap">
-            <div class="chart">
-              <div class="bar" style="height:42%" data-v="4.2k"></div>
-              <div class="bar" style="height:58%" data-v="5.8k"></div>
-              <div class="bar" style="height:35%" data-v="3.5k"></div>
-              <div class="bar" style="height:72%" data-v="7.2k"></div>
-              <div class="bar" style="height:88%" data-v="8.8k"></div>
-              <div class="bar" style="height:64%" data-v="6.4k"></div>
-              <div class="bar" style="height:84%" data-v="8.4k"></div>
-            </div>
-            <div class="chart-axis">
-              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
-              <span>Fri</span><span>Sat</span><span>Sun</span>
+            <div class="actions">
+              <button class="${isFollowed ? 'btn-outline' : ''}"
+                onclick="handleFollow('${p.username}', '${p.profileUrl}')">
+                ${isFollowed ? 'Followed ✓' : 'Follow on 𝕏'}
+              </button>
             </div>
           </div>
-        </div>
+        `;
+      }).join("");
+    }
 
-        <!-- Handles table -->
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h3>Recent Handles</h3>
-              <div class="sub">Latest promo submissions + daily AC usage</div>
-            </div>
-            <div class="spacer"></div>
-            <span class="chip ghost">View all</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Handle</th>
-                  <th>Status</th>
-                  <th>Daily AC</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <div class="cell-user">
-                      <div class="mini-av">AK</div>
-                      <div>
-                        <div class="u-name">@arjun_k</div>
-                        <div class="u-id">ID: u_1042</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="status active">Active</span></td>
-                  <td>
-                    <div class="ac-cell">
-                      <div class="ac-top"><b>78 / 100</b><span>AC</span></div>
-                      <div class="ac-bar"><div class="ac-fill" style="width:78%"></div></div>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="ab ok" title="Approve">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-                      </button>
-                      <button class="ab no" title="Reject">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+    window.handleFollow = (username, url) => {
+      window.open(url, "_blank");
+      followedSet.add(username);
+      localStorage.setItem("followed_users", JSON.stringify([...followedSet]));
+      renderFeed();
+    };
 
-                <tr>
-                  <td>
-                    <div class="cell-user">
-                      <div class="mini-av a2">SP</div>
-                      <div>
-                        <div class="u-name">@sneha_p</div>
-                        <div class="u-id">ID: u_1043</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="status pending">Pending</span></td>
-                  <td>
-                    <div class="ac-cell">
-                      <div class="ac-top"><b>0 / 100</b><span>AC</span></div>
-                      <div class="ac-bar"><div class="ac-fill" style="width:0%"></div></div>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="ab ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></button>
-                      <button class="ab no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td>
-                    <div class="cell-user">
-                      <div class="mini-av a3">RK</div>
-                      <div>
-                        <div class="u-name">@ravi_k</div>
-                        <div class="u-id">ID: u_1044</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="status active">Active</span></td>
-                  <td>
-                    <div class="ac-cell">
-                      <div class="ac-top"><b>100 / 100</b><span>AC</span></div>
-                      <div class="ac-bar"><div class="ac-fill warn" style="width:100%"></div></div>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="ab ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></button>
-                      <button class="ab no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td>
-                    <div class="cell-user">
-                      <div class="mini-av a4">MN</div>
-                      <div>
-                        <div class="u-name">@mani_n</div>
-                        <div class="u-id">ID: u_1045</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="status review">In Review</span></td>
-                  <td>
-                    <div class="ac-cell">
-                      <div class="ac-top"><b>34 / 100</b><span>AC</span></div>
-                      <div class="ac-bar"><div class="ac-fill" style="width:34%"></div></div>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="ab ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></button>
-                      <button class="ab no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr>
-                  <td>
-                    <div class="cell-user">
-                      <div class="mini-av a5">KT</div>
-                      <div>
-                        <div class="u-name">@kiran_t</div>
-                        <div class="u-id">ID: u_1046</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td><span class="status banned">Banned</span></td>
-                  <td>
-                    <div class="ac-cell">
-                      <div class="ac-top"><b>0 / 100</b><span>AC</span></div>
-                      <div class="ac-bar"><div class="ac-fill" style="width:0%"></div></div>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="action-btns">
-                      <button class="ab ok" title="Unban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></button>
-                      <button class="ab no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- RIGHT COLUMN -->
-      <div class="col">
-
-        <!-- Verification queue -->
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h3>Verification Queue</h3>
-              <div class="sub">Bio-code · screenshot · tweet proof</div>
-            </div>
-            <div class="spacer"></div>
-            <span class="chip">12</span>
-          </div>
-          <div class="verify-list">
-            <div class="v-item">
-              <div class="mini-av a2">SP</div>
-              <div class="v-meta">
-                <div class="n">@sneha_p</div>
-                <div class="t">2 min ago · ID u_1043</div>
-              </div>
-              <span class="v-type">Bio</span>
-              <div class="action-btns">
-                <button class="ab ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></button>
-                <button class="ab no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-              </div>
-            </div>
-
-            <div class="v-item">
-              <div class="mini-av a3">RK</div>
-              <div class="v-meta">
-                <div class="n">@ravi_k</div>
-                <div class="t">8 min ago · ID u_1044</div>
-              </div>
-              <span class="v-type shot">Shot</span>
-              <div class="action-btns">
-                <button class="ab ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></button>
-                <button class="ab no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-              </div>
-            </div>
-
-            <div class="v-item">
-              <div class="mini-av a4">MN</div>
-              <div class="v-meta">
-                <div class="n">@mani_n</div>
-                <div class="t">15 min ago · ID u_1045</div>
-              </div>
-              <span class="v-type tweet">Tweet</span>
-              <div class="action-btns">
-                <button class="ab ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></button>
-                <button class="ab no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-              </div>
-            </div>
-
-            <div class="v-item">
-              <div class="mini-av a5">KT</div>
-              <div class="v-meta">
-                <div class="n">@kiran_t</div>
-                <div class="t">22 min ago · ID u_1046</div>
-              </div>
-              <span class="v-type">Bio</span>
-              <div class="action-btns">
-                <button class="ab ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></button>
-                <button class="ab no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Abuse reports -->
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h3>Abuse Reports</h3>
-              <div class="sub">Auto-flags + user reports</div>
-            </div>
-            <div class="spacer"></div>
-            <span class="chip ghost">7 new</span>
-          </div>
-
-          <div class="report-item">
-            <div class="r-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div class="r-body">
-              <div class="rt">Same IP · 6 handles</div>
-              <div class="rd">Multiple submissions from 103.21.xx.xx in 10 min.</div>
-              <div class="rr">Auto-flag · 4 min ago</div>
-            </div>
-            <div class="r-act">
-              <button class="mini-btn danger">Ban IP</button>
-              <button class="mini-btn">Review</button>
-            </div>
-          </div>
-
-          <div class="report-item">
-            <div class="r-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div class="r-body">
-              <div class="rt">Unfollow spike · @kiran_t</div>
-              <div class="rd">34 F4F unfollows detected in 6 hrs.</div>
-              <div class="rr">Auto-detect · 12 min ago</div>
-            </div>
-            <div class="r-act">
-              <button class="mini-btn danger">Suspend</button>
-              <button class="mini-btn">Review</button>
-            </div>
-          </div>
-
-          <div class="report-item">
-            <div class="r-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div class="r-body">
-              <div class="rt">User report · fake proof</div>
-              <div class="rd">Screenshot reused across 3 handles.</div>
-              <div class="rr">Reported by @arjun_k · 30 min ago</div>
-            </div>
-            <div class="r-act">
-              <button class="mini-btn danger">Reject</button>
-              <button class="mini-btn">Review</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Leaderboard -->
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h3>Top Promoted</h3>
-              <div class="sub">By AC impressions today</div>
-            </div>
-          </div>
-          <div class="lb">
-            <div class="lb-row">
-              <div class="lb-rank">1</div>
-              <div class="mini-av">AK</div>
-              <div class="lb-name">@arjun_k</div>
-              <div class="lb-score">98 AC</div>
-            </div>
-            <div class="lb-row">
-              <div class="lb-rank">2</div>
-              <div class="mini-av a3">RK</div>
-              <div class="lb-name">@ravi_k</div>
-              <div class="lb-score">100 AC</div>
-            </div>
-            <div class="lb-row">
-              <div class="lb-rank">3</div>
-              <div class="mini-av a2">SP</div>
-              <div class="lb-name">@sneha_p</div>
-              <div class="lb-score">86 AC</div>
-            </div>
-            <div class="lb-row">
-              <div class="lb-rank">4</div>
-              <div class="mini-av a4">MN</div>
-              <div class="lb-name">@mani_n</div>
-              <div class="lb-score">74 AC</div>
-            </div>
-            <div class="lb-row">
-              <div class="lb-rank">5</div>
-              <div class="mini-av a5">KT</div>
-              <div class="lb-name">@kiran_t</div>
-              <div class="lb-score">61 AC</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Quick actions -->
-        <div class="card">
-          <div class="card-head">
-            <h3>Quick Actions</h3>
-          </div>
-          <div class="quick">
-            <button class="qbtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              Bulk Approve
-            </button>
-            <button class="qbtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
-              Reset Daily AC
-            </button>
-            <button class="qbtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Review Flags
-            </button>
-            <button class="qbtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              Pin Promo
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-  </main>
-</div>
-
-<script src="script.js"></script>
+    document.getElementById("filterNiche").addEventListener("change", renderFeed);
+    loadApprovedProfiles();
+  </script>
 </body>
 </html>
